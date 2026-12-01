@@ -1,123 +1,98 @@
 # Daugmales Medus – WordPress theme
 
-A modern, responsive WordPress theme for **Daugmales Jāņa Bišu Medus**, built around the
-Elementor page builder. Version 4.0 rebuilds the old Flash-era theme into clean HTML5,
-keeps the honey branding and adds a full set of theme options.
+The original **Daugmales Jāņa Bišu Medus** website rebuilt as a small classic
+WordPress theme. The 990 px honey layout, original artwork, image navigation and
+footer are kept exactly as they were; the old Flash header is replaced by an
+HTML5/CSS animation in the same 559 × 155 slot.
 
 ## Requirements
 
 - WordPress 6.0+
 - PHP 7.4+
-- [Elementor](https://wordpress.org/plugins/elementor/) (free) for the custom widgets
-- [Elementor Pro](https://elementor.com/) for the Theme Builder header/footer/single/archive templates
-- Optional: Polylang or WPML – the theme shows a language switcher automatically
+- Optional: [Elementor Pro](https://elementor.com/) – the theme registers the
+  Theme Builder locations, but works without Elementor
+- Optional: Polylang or WPML – the language flags follow the active language
 
 ## Install
 
 1. Copy/upload the `Daugmalesmedustheme` folder to `wp-content/themes/`.
 2. Activate **Daugmales Medus** in Appearance → Themes.
-3. Assign menus under Appearance → Menus:
-   - **Primary menu** – main navigation
-   - **Top bar menu** – small links in the dark top bar
-   - **Footer menu** – links next to the copyright
-4. Set the logo (or keep the animated banner) in Appearance → Customize → Site Identity.
-5. Add widgets to the **Sidebar** and the three **Footer** areas if needed.
+3. Create the pages used by the image menu:
 
-## Theme options
+   - `par-mums`
+   - `produkcija`
+   - `veikali`
+   - `kontakti`
 
-Appearance → Customize → **Daugmales Theme Options**:
+   The menu links to these slugs and falls back to `/<slug>/` when a page does
+   not exist yet.
+4. Set the front page under Settings → Reading. A static front page shows
+   **LAIPNI LŪDZAM** in the heading strip; the blog index shows **ZIŅAS**.
+5. Upload the original logo as the site icon if you want a browser favicon; the
+   old `favicon.ico` is included as well.
 
-- **Colours** – accent, accent hover, page background, text colour
-- **Header** – animated banner on/off, sticky header, top bar, phone, e-mail,
-  header button label/URL
-- **Footer & social** – footer text, copyright line (`{year}` is replaced),
-  Facebook / Instagram / YouTube / X links
-- **Blog** – sidebar on/off, excerpt length
-- **Layout & typography** – content width, corner radius, Google Fonts on/off
+No page builder, custom fields or theme options are required.
 
-All colours are exposed as CSS custom properties (`--dm-accent`, `--dm-bg`, …), so
-Elementor global colours can reuse the same hex values.
+## Layout
 
-## Elementor integration
-
-### Theme Builder locations
-
-The theme registers all core Elementor Pro locations:
-
-- `header`
-- `footer`
-- `single`
-- `archive`
-
-Build a template in **Templates → Theme Builder**, set its display conditions and the
-theme will use it instead of its own header, footer, post or archive layout. If no
-Elementor template matches, the theme's native markup is used.
-
-### Custom widgets
-
-A new **Daugmales Medus** widget category contains:
-
-- **Daugmales Hero** – eyebrow, title, text, background image, overlay opacity, height,
-  two buttons
-- **Daugmales Banner** – the animated honey banner, usable anywhere with an optional width
-  and link
-
-### Template
-
-- **Full Width** page template (`templates/full-width.php`) for edge-to-edge layouts.
-- Elementor's own **Elementor Canvas** and **Elementor Full Width** templates work as usual.
-
-### Shortcode
+The theme is a fixed 990 px centred design, exactly like the original site:
 
 ```
-[daugmales_banner width="430" link="/veikali/"]
+banner 559 × 155        honeycomb + flags 431 × 155
+submenu strip           990 × 36
+sidebar 290             content 664      right edge 36
+footer 990 × 167 + 35 + 13 + 20
 ```
+
+All slices come from the original artwork in `images/`:
+
+- header strips, flags and hover states (`top1_*`, `top2_*`, `top3_*`, `top4_*`)
+- honey-jar menu (`m_left`, `m1`–`m6`, `m_right`) with `_lv`, `_ru`, `_en`
+  button artwork and `_over` hover states
+- footer grass, beehives, hex separators and menu strip (`down1`, `down2`,
+  `down3`, `down_m_sp`)
+
+The content panel keeps the original `#FBE0BF` on the `#FCEDCE` page background,
+Verdana 11 px text and the `#333` / `#930000` link colours. Below 760 px the
+columns stack and the flag strip moves under the banner, but the desktop design
+is unchanged.
 
 ## Animated header banner (Flash rebuild)
 
-The old `index.swf` / `index.fla` header (559 × 155, 25 fps) has been rebuilt in HTML5
-using the original artwork extracted from the FLA:
+The old `index.swf` / `index.fla` header (559 × 155) is rebuilt with the original
+artwork extracted from the FLA:
 
 - honeycomb background – `assets/banner/honeycomb.jpg`
 - wooden sign – `assets/banner/sign.png` / `.webp`
 - logo – `assets/banner/logo.png` / `.webp`
 - bee – `assets/banner/bee.png` / `.webp`
 
-The banner drops the wooden sign in, sweeps a light shine across the logo and flies the
-bee onto the sign. It plays on load, replays on hover (like the original Flash) and
-immediately shows the final frame when JavaScript is disabled or
+On load the wooden sign drops in, a light shine sweeps across the logo and the
+bee flies onto the sign. The animation replays on hover, like the Flash movie
+did, and shows the final frame immediately when JavaScript is disabled or
 `prefers-reduced-motion` is set. No plugin, video or Flash is required.
-
-## Removed legacy files
-
-The Flash source and the old table/HTML variants (`index.fla`, `index.swf`,
-`index*.html`, `Scripts/`, `images/`, `navigation-1.php`, `navigation-2.php`,
-`editor-style*.css`, `stylenextgen2.0.33.css`) were removed in this rebuild.
-They remain available in the git history (initial commit `daf778d`).
 
 ## Structure
 
 ```
-assets/
-  banner/            original Flash artwork (PNG + WebP) and honeycomb background
-  css/theme.css      all front-end styles
-  css/editor-style.css
-  js/theme.js        navigation, sticky header, banner replay
-inc/
-  banner.php         animated banner renderer + shortcode
-  customizer.php     theme options
-  elementor.php      Elementor locations, widget category, widgets
-  elementor/         Daugmales Hero / Banner widgets
-  template-functions.php
-  template-tags.php
-template-parts/
-  header/ footer/ content*.php
-templates/
-  full-width.php
-style.css            theme header
-theme.json           editor palette, fonts and layout
+assets/banner/     HTML5 banner artwork
+images/            original design slices
+comments.php       comment list and form
+footer.php         footer, bottom menu and small scripts
+functions.php      setup, menus, language helpers, banner, Elementor locations
+header.php         banner, flags, heading strip and sidebar
+index.php          front page, blog, pages, archives, search and 404
+style.css          theme header and the complete original design CSS
 ```
+
+## Elementor
+
+The theme registers all core Elementor Pro Theme Builder locations (`header`,
+`footer`, `single`, `archive`). If no Elementor template matches, the original
+theme layout is used. There are no custom widgets or page templates to keep the
+theme small.
 
 ## Licence
 
-GNU General Public License v2 or later – see <https://www.gnu.org/licenses/gpl-2.0.html>.
+GNU General Public License v2 or later – see
+<https://www.gnu.org/licenses/gpl-2.0.html>.

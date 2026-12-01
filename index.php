@@ -1,52 +1,61 @@
 <?php
 /**
- * Blog index.
+ * Main template. Used for the front page, blog, pages, archives and 404.
  *
  * @package Daugmales_Medus
  */
 
-get_header();
+if ( have_posts() ) :
 
-if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'archive' ) ) {
-	get_footer();
-	return;
-}
-?>
+	while ( have_posts() ) :
+		the_post();
 
-<div class="dm-container dm-layout<?php echo daugmales_show_sidebar() ? ' dm-layout--sidebar' : ''; ?>">
-	<main id="primary" class="site-main">
-
-		<?php if ( have_posts() ) : ?>
-
-			<?php if ( is_home() && ! is_front_page() ) : ?>
-				<header class="dm-page-header">
-					<h1 class="dm-page-header__title"><?php single_post_title(); ?></h1>
-				</header>
-			<?php elseif ( is_front_page() && ! is_home() ) : ?>
-				<header class="dm-page-header">
-					<h1 class="dm-page-header__title"><?php esc_html_e( 'Latest posts', 'daugmalesmedus' ); ?></h1>
-				</header>
-			<?php endif; ?>
-
-			<div class="dm-post-grid">
-				<?php
-				while ( have_posts() ) :
-					the_post();
-					get_template_part( 'template-parts/content', get_post_type() );
-				endwhile;
-				?>
+		if ( ! is_page() ) :
+			?>
+			<div class="dm-post-head">
+				<?php if ( is_singular() ) : ?>
+					<strong><?php the_title(); ?></strong>
+				<?php else : ?>
+					<a href="<?php the_permalink(); ?>"><strong><?php the_title(); ?></strong></a>
+					<span class="dm-date"><?php echo esc_html( get_the_date() ); ?></span>
+				<?php endif; ?>
 			</div>
+			<?php
+		endif;
+		?>
 
-			<?php daugmales_pagination(); ?>
+		<div class="dm-entry">
+			<?php
+			the_content();
 
-		<?php else : ?>
-			<?php get_template_part( 'template-parts/content', 'none' ); ?>
-		<?php endif; ?>
+			wp_link_pages(
+				array(
+					'before' => '<p class="dm-pages">',
+					'after'  => '</p>',
+				)
+			);
+			?>
+		</div>
 
-	</main>
+		<?php
+		if ( is_singular() && ! is_page() && ( comments_open() || get_comments_number() ) ) {
+			comments_template();
+		}
+	endwhile;
 
-	<?php get_sidebar(); ?>
-</div>
+	if ( ! is_singular() ) :
+		?>
+		<div class="dm-pagination">
+			<div><?php next_posts_link( '&laquo; Vecāki ieraksti' ); ?></div>
+			<div><?php previous_posts_link( 'Jaunāki ieraksti &raquo;' ); ?></div>
+		</div>
+		<?php
+	endif;
 
-<?php
-get_footer();
+else :
+	?>
+	<p><strong><?php esc_html_e( 'Lapa nav atrasta.', 'daugmalesmedus' ); ?></strong></p>
+	<p><?php esc_html_e( 'Meklējamā lapa ir pārvietota vai vairs neeksistē. Pamēģiniet meklēt:', 'daugmalesmedus' ); ?></p>
+	<?php get_search_form(); ?>
+	<?php
+endif;

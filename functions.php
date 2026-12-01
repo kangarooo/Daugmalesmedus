@@ -1,21 +1,18 @@
 <?php
 /**
- * Daugmales Medus functions and definitions.
+ * Daugmales Medus theme functions.
+ *
+ * The theme deliberately stays small: the original 990 px design is rebuilt
+ * with the original artwork, and only the pieces WordPress needs are here.
  *
  * @package Daugmales_Medus
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DAUGMALES_VERSION', '4.0.0' );
+define( 'DAUGMALES_VERSION', '4.1.0' );
 define( 'DAUGMALES_DIR', get_template_directory() );
 define( 'DAUGMALES_URI', get_template_directory_uri() );
-
-require_once DAUGMALES_DIR . '/inc/template-functions.php';
-require_once DAUGMALES_DIR . '/inc/template-tags.php';
-require_once DAUGMALES_DIR . '/inc/banner.php';
-require_once DAUGMALES_DIR . '/inc/customizer.php';
-require_once DAUGMALES_DIR . '/inc/elementor.php';
 
 /**
  * Theme setup.
@@ -23,205 +20,259 @@ require_once DAUGMALES_DIR . '/inc/elementor.php';
  * @return void
  */
 function daugmales_setup() {
-	load_theme_textdomain( 'daugmalesmedus', DAUGMALES_DIR . '/languages' );
-
-	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
+	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'align-wide' );
-	add_theme_support( 'wp-block-styles' );
-	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/editor-style.css' );
-
-	add_theme_support(
-		'custom-logo',
-		array(
-			'height'      => 96,
-			'width'       => 320,
-			'flex-height' => true,
-			'flex-width'  => true,
-		)
-	);
-
 	add_theme_support(
 		'html5',
-		array(
-			'search-form',
-			'comment-form',
-			'comment-list',
-			'gallery',
-			'caption',
-			'style',
-			'script',
-			'navigation-widgets',
-		)
+		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
 	);
 
-	register_nav_menus(
-		array(
-			'primary' => esc_html__( 'Primary menu', 'daugmalesmedus' ),
-			'top'     => esc_html__( 'Top bar menu', 'daugmalesmedus' ),
-			'footer'  => esc_html__( 'Footer menu', 'daugmalesmedus' ),
-		)
-	);
-
-	add_image_size( 'daugmales-card', 800, 560, true );
-	add_image_size( 'daugmales-hero', 1920, 1080, true );
+	$GLOBALS['content_width'] = 664;
 }
 add_action( 'after_setup_theme', 'daugmales_setup' );
 
 /**
- * Set the content width in pixels.
- *
- * @return void
- */
-function daugmales_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'daugmales_content_width', 760 );
-}
-add_action( 'after_setup_theme', 'daugmales_content_width', 0 );
-
-/**
- * Register widget areas.
- *
- * @return void
- */
-function daugmales_widgets_init() {
-	register_sidebar(
-		array(
-			'name'          => esc_html__( 'Sidebar', 'daugmalesmedus' ),
-			'id'            => 'sidebar-1',
-			'description'   => esc_html__( 'Shown next to blog posts and archives.', 'daugmalesmedus' ),
-			'before_widget' => '<section id="%1$s" class="dm-widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="dm-widget__title">',
-			'after_title'   => '</h2>',
-		)
-	);
-
-	for ( $i = 1; $i <= 3; $i++ ) {
-		register_sidebar(
-			array(
-				/* translators: %d: footer widget area number. */
-				'name'          => sprintf( esc_html__( 'Footer column %d', 'daugmalesmedus' ), $i ),
-				'id'            => 'footer-' . $i,
-				'description'   => esc_html__( 'Widgets shown in the footer.', 'daugmalesmedus' ),
-				'before_widget' => '<section id="%1$s" class="dm-widget dm-footer-widget %2$s">',
-				'after_widget'  => '</section>',
-				'before_title'  => '<h2 class="dm-widget__title">',
-				'after_title'   => '</h2>',
-			)
-		);
-	}
-}
-add_action( 'widgets_init', 'daugmales_widgets_init' );
-
-/**
- * Build the Google Fonts URL.
- *
- * @return string
- */
-function daugmales_fonts_url() {
-	if ( ! daugmales_option( 'google_fonts' ) ) {
-		return '';
-	}
-
-	$families = array(
-		'Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700',
-		'Inter:wght@400;500;600;700',
-	);
-
-	$url = 'https://fonts.googleapis.com/css2?';
-	foreach ( $families as $family ) {
-		$url .= 'family=' . $family . '&';
-	}
-
-	$url .= 'display=swap';
-
-	return apply_filters( 'daugmales_fonts_url', $url );
-}
-
-/**
- * Preconnect to the Google Fonts hosts.
- *
- * @param array  $urls          Resource hint URLs.
- * @param string $relation_type Relation type.
- * @return array
- */
-function daugmales_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' !== $relation_type || ! daugmales_fonts_url() ) {
-		return $urls;
-	}
-
-	$urls[] = 'https://fonts.googleapis.com';
-
-	$urls[] = array(
-		'href'        => 'https://fonts.gstatic.com',
-		'crossorigin' => 'anonymous',
-	);
-
-	return $urls;
-}
-add_filter( 'wp_resource_hints', 'daugmales_resource_hints', 10, 2 );
-
-/**
- * Cache-busted asset version.
- *
- * @param string $relative_path Path relative to the theme root.
- * @return string
- */
-function daugmales_asset_version( $relative_path ) {
-	$file = DAUGMALES_DIR . '/' . ltrim( $relative_path, '/' );
-
-	if ( file_exists( $file ) ) {
-		return (string) filemtime( $file );
-	}
-
-	return DAUGMALES_VERSION;
-}
-
-/**
- * Enqueue front-end styles and scripts.
+ * Load the stylesheet.
  *
  * @return void
  */
 function daugmales_scripts() {
-	wp_enqueue_style( 'daugmales-style', get_stylesheet_uri(), array(), DAUGMALES_VERSION );
-	wp_enqueue_style(
-		'daugmales-theme',
-		DAUGMALES_URI . '/assets/css/theme.css',
-		array( 'daugmales-style' ),
-		daugmales_asset_version( 'assets/css/theme.css' )
-	);
-
-	$fonts = daugmales_fonts_url();
-	if ( $fonts ) {
-		wp_enqueue_style( 'daugmales-fonts', $fonts, array(), null );
-	}
-
-	wp_enqueue_script(
-		'daugmales-theme',
-		DAUGMALES_URI . '/assets/js/theme.js',
-		array(),
-		daugmales_asset_version( 'assets/js/theme.js' ),
-		true
-	);
-
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
-	}
+	wp_enqueue_style( 'daugmales', get_stylesheet_uri(), array(), DAUGMALES_VERSION );
 }
 add_action( 'wp_enqueue_scripts', 'daugmales_scripts' );
 
 /**
- * Add a pingback header when needed.
+ * Current language code (Polylang / WPML), falling back to Latvian.
+ *
+ * @return string
+ */
+function daugmales_current_lang() {
+	$lang = 'lv';
+
+	if ( function_exists( 'pll_current_language' ) ) {
+		$current = pll_current_language();
+		if ( $current ) {
+			$lang = $current;
+		}
+	} elseif ( defined( 'ICL_LANGUAGE_CODE' ) ) {
+		$lang = ICL_LANGUAGE_CODE;
+	}
+
+	$lang = strtolower( substr( (string) $lang, 0, 2 ) );
+
+	return in_array( $lang, array( 'lv', 'ru', 'en' ), true ) ? $lang : 'lv';
+}
+
+/**
+ * Home URL for a language.
+ *
+ * @param string $lang Language code.
+ * @return string
+ */
+function daugmales_lang_url( $lang ) {
+	if ( function_exists( 'pll_home_url' ) ) {
+		return pll_home_url( $lang );
+	}
+
+	return home_url( 'lv' === $lang ? '/' : '/' . $lang . '/' );
+}
+
+/**
+ * URL of a page by slug, with a sensible fallback.
+ *
+ * @param string $slug Page slug, empty for the front page.
+ * @return string
+ */
+function daugmales_page_url( $slug ) {
+	if ( ! $slug ) {
+		return home_url( '/' );
+	}
+
+	$page = get_page_by_path( $slug );
+
+	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
+}
+
+/**
+ * Main menu items (also used by the image menu on the left).
+ *
+ * @return array
+ */
+function daugmales_menu_items() {
+	return apply_filters(
+		'daugmales_menu_items',
+		array(
+			array( 'label' => 'Sākumlapa', 'slug' => '' ),
+			array( 'label' => 'Par mums', 'slug' => 'par-mums' ),
+			array( 'label' => 'Produkcija', 'slug' => 'produkcija' ),
+			array( 'label' => 'Veikali', 'slug' => 'veikali' ),
+			array( 'label' => 'Kontakti', 'slug' => 'kontakti' ),
+		)
+	);
+}
+
+/**
+ * Image-menu items for the honey jar sidebar.
+ *
+ * @return array
+ */
+function daugmales_side_items() {
+	return apply_filters(
+		'daugmales_side_items',
+		array(
+			array( 'label' => 'Par mums', 'slug' => 'par-mums', 'image' => 'm2_par_mums' ),
+			array( 'label' => 'Produkcija', 'slug' => 'produkcija', 'image' => 'm3_produkcija' ),
+			array( 'label' => 'Veikali', 'slug' => 'veikali', 'image' => 'm4_veikali' ),
+			array( 'label' => 'Kontakti', 'slug' => 'kontakti', 'image' => 'm5_kontakti' ),
+		)
+	);
+}
+
+/**
+ * Heading shown in the honey strip.
+ *
+ * Matches the old header.php: blog = "ZIŅAS", pages and posts = page title.
+ *
+ * @return string
+ */
+function daugmales_header_title() {
+	if ( is_home() ) {
+		return 'ZIŅAS';
+	}
+
+	if ( is_front_page() ) {
+		return 'LAIPNI LŪDZAM';
+	}
+
+	if ( is_singular() ) {
+		$post = get_post();
+
+		if ( $post && $post->post_parent ) {
+			return get_the_title( $post->post_parent );
+		}
+
+		return get_the_title();
+	}
+
+	if ( is_search() ) {
+		return 'MEKLĒŠANA';
+	}
+
+	if ( is_404() ) {
+		return 'LAPA NAV ATRASTA';
+	}
+
+	if ( is_archive() ) {
+		return wp_strip_all_tags( get_the_archive_title() );
+	}
+
+	return get_bloginfo( 'name' );
+}
+
+/**
+ * Print a language flag link with its hover image.
+ *
+ * @param string $lang  Language code.
+ * @param string $image Image base name, without extension.
+ * @param int    $width Image width.
+ * @param int    $height Image height.
+ * @param string $alt   Alternative text.
+ * @return void
+ */
+function daugmales_flag_link( $lang, $image, $width, $height, $alt ) {
+	$base = DAUGMALES_URI . '/images/';
+
+	printf(
+		'<a class="dm-flag" href="%1$s" hreflang="%2$s" data-over="%3$s"><img src="%4$s" alt="%5$s" width="%6$d" height="%7$d"></a>',
+		esc_url( daugmales_lang_url( $lang ) ),
+		esc_attr( $lang ),
+		esc_url( $base . $image . '_over.jpg' ),
+		esc_url( $base . $image . '.jpg' ),
+		esc_attr( $alt ),
+		absint( $width ),
+		absint( $height )
+	);
+}
+
+/**
+ * Print one image-menu button.
+ *
+ * @param array $item Item from daugmales_side_items().
+ * @return void
+ */
+function daugmales_side_link( $item ) {
+	$lang  = daugmales_current_lang();
+	$file  = $item['image'] . '_' . $lang . '.jpg';
+	$image = DAUGMALES_DIR . '/images/' . $file;
+
+	if ( ! file_exists( $image ) ) {
+		$file = $item['image'] . '_lv.jpg';
+	}
+
+	$base = DAUGMALES_URI . '/images/';
+	$over = str_replace( '.jpg', '_over.jpg', $file );
+
+	printf(
+		'<a class="dm-side-link" href="%1$s" data-over="%2$s"><img src="%3$s" alt="%4$s" width="194" height="43"></a>',
+		esc_url( daugmales_page_url( $item['slug'] ) ),
+		esc_url( $base . $over ),
+		esc_url( $base . $file ),
+		esc_attr( $item['label'] )
+	);
+}
+
+/**
+ * Animated banner (HTML5 rebuild of the old Flash header).
  *
  * @return void
  */
-function daugmales_pingback_header() {
-	if ( is_singular() && pings_open() ) {
-		printf( '<link rel="pingback" href="%s">', esc_url( get_bloginfo( 'pingback_url' ) ) );
-	}
+function daugmales_banner() {
+	$dir  = DAUGMALES_URI . '/assets/banner';
+	$name = get_bloginfo( 'name' );
+	?>
+	<a class="dm-banner" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( $name ); ?>">
+		<span class="dm-banner__stage">
+			<img class="dm-banner__bg" src="<?php echo esc_url( $dir . '/honeycomb.jpg' ); ?>" alt="" width="559" height="155" fetchpriority="high">
+
+			<span class="dm-banner__plank">
+				<picture>
+					<source srcset="<?php echo esc_url( $dir . '/sign.webp' ); ?>" type="image/webp">
+					<img src="<?php echo esc_url( $dir . '/sign.png' ); ?>" alt="" width="520" height="165">
+				</picture>
+
+				<span class="dm-banner__logo">
+					<picture>
+						<source srcset="<?php echo esc_url( $dir . '/logo.webp' ); ?>" type="image/webp">
+						<img src="<?php echo esc_url( $dir . '/logo.png' ); ?>" alt="<?php echo esc_attr( $name ); ?>" width="286" height="99">
+					</picture>
+				</span>
+
+				<span class="dm-banner__shine" aria-hidden="true"></span>
+			</span>
+
+			<span class="dm-banner__bee" aria-hidden="true">
+				<picture>
+					<source srcset="<?php echo esc_url( $dir . '/bee.webp' ); ?>" type="image/webp">
+					<img src="<?php echo esc_url( $dir . '/bee.png' ); ?>" alt="" width="146" height="122">
+				</picture>
+			</span>
+		</span>
+	</a>
+	<?php
 }
-add_action( 'wp_head', 'daugmales_pingback_header' );
+
+/**
+ * Register Elementor Pro Theme Builder locations.
+ *
+ * Elementor templates are optional; without them the theme header, footer,
+ * single and archive layouts above are used.
+ *
+ * @param object $manager Locations manager.
+ * @return void
+ */
+function daugmales_elementor_locations( $manager ) {
+	$manager->register_all_core_location();
+}
+add_action( 'elementor/theme/register_locations', 'daugmales_elementor_locations' );

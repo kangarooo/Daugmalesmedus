@@ -3,21 +3,909 @@ Theme Name: Daugmales Medus
 Theme URI: https://github.com/kangarooo/Daugmalesmedus
 Author: Jānis Ķengurs
 Author URI: https://daugmalesmedus.lv
-Description: Modern, responsive WordPress theme for Daugmales Jāņa Bišu Medus. Built for the Elementor page builder with Theme Builder locations (header, footer, single, archive), a custom "Daugmales Hero" widget, full-width templates and a rich set of Customizer options for colours, header, footer, social profiles and blog layout.
-Version: 4.0.0
+Description: The original Daugmales Jāņa Bišu Medus design rebuilt as a lightweight WordPress theme. Keeps the 990 px honey layout, original artwork, image menu and footer, with the old Flash header replaced by an HTML5/CSS animation.
+Version: 4.1.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: daugmalesmedus
-Tags: one-column, two-columns, custom-logo, custom-menu, custom-colors, featured-images, threaded-comments, translation-ready, block-styles, wide-blocks, editor-style
+Tags: two-columns, custom-menu, featured-images, threaded-comments, translation-ready
 */
 
-/*
- * The theme stylesheet is split into two files:
- *  - style.css          (this file) – theme header only
- *  - assets/css/theme.css – all front-end styles
- *
- * Editing this file is not needed unless you are building a child theme.
- */
+/* ==========================================================================
+   1. Base
+   ========================================================================== */
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	background: #fcedce;
+	color: #000;
+	font: 11px/1.35 Verdana, Arial, Helvetica, sans-serif;
+	text-align: center;
+}
+
+img {
+	border: 0;
+	max-width: 100%;
+}
+
+a {
+	color: #333;
+	text-decoration: none;
+}
+
+a:hover {
+	color: #930000;
+	text-decoration: underline;
+}
+
+.dm-shell {
+	width: 990px;
+	max-width: 100%;
+	margin: 0 auto;
+	text-align: left;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.screen-reader-text:focus {
+	z-index: 100000;
+	top: 8px;
+	left: 8px;
+	width: auto;
+	height: auto;
+	padding: 8px 12px;
+	clip: auto;
+	background: #fff;
+	border: 1px solid #999;
+	color: #000;
+}
+
+/* ==========================================================================
+   2. Header (banner + honeycomb tiles)
+   ========================================================================== */
+.dm-head {
+	display: flex;
+	align-items: flex-start;
+	width: 100%;
+	background: #fbe1c0;
+}
+
+.dm-head-banner {
+	flex: none;
+	width: 56.4646%;
+	max-width: 559px;
+	background: #fbe1c0;
+	line-height: 0;
+}
+
+.dm-head-tiles {
+	flex: none;
+	width: 43.5354%;
+	max-width: 431px;
+}
+
+.dm-tile-row {
+	display: flex;
+	align-items: stretch;
+}
+
+.dm-tile-row > * {
+	flex: none;
+}
+
+.dm-tile-row img {
+	display: block;
+	height: auto;
+}
+
+.dm-flag {
+	display: block;
+	line-height: 0;
+}
+
+.dm-flag img {
+	width: 100%;
+	height: auto;
+}
+
+/* Exact slice widths of the original 431 px column. */
+.dm-r1-a {
+	width: 58.4687%;
+}
+
+.dm-r1-b {
+	width: 12.0649%;
+}
+
+.dm-r1-c {
+	width: 29.4664%;
+}
+
+.dm-r2-a {
+	width: 58.4687%;
+}
+
+.dm-r2-b {
+	width: 12.0649%;
+}
+
+.dm-r2-c {
+	width: 12.2970%;
+}
+
+.dm-r2-d {
+	width: 17.1694%;
+}
+
+.dm-r3-a {
+	width: 82.8318%;
+}
+
+.dm-r3-b {
+	width: 11.6009%;
+}
+
+.dm-r3-c {
+	width: 5.5673%;
+}
+
+.dm-r4-a {
+	width: 70.5336%;
+}
+
+.dm-r4-b {
+	width: 29.4664%;
+}
+
+.dm-tile-heading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 70.5336%;
+	background: url("images/top4_content_bg.gif") center / 100% 100% no-repeat;
+	text-align: center;
+}
+
+.dm-tile-heading span {
+	max-width: 100%;
+	overflow: hidden;
+	color: #000;
+	font-size: clamp(10px, 2.42vw, 24px);
+	font-weight: bold;
+	line-height: 1.1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.dm-mobile-head {
+	display: none;
+}
+
+/* ==========================================================================
+   3. Banner – HTML5 rebuild of the old Flash header (559 × 155)
+   ========================================================================== */
+.dm-banner {
+	display: block;
+	width: 100%;
+	max-width: 559px;
+	color: inherit;
+	line-height: 0;
+	text-decoration: none;
+}
+
+.dm-banner:hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dm-banner__stage {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 559 / 155;
+	background: #fbe1c0;
+}
+
+.dm-banner__bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.dm-banner__plank {
+	position: absolute;
+	left: 3.94%;
+	top: -6.45%;
+	width: 93%;
+	aspect-ratio: 520 / 165;
+	transform-origin: 50% 15%;
+	will-change: transform, opacity;
+}
+
+.dm-banner__plank img {
+	width: 100%;
+	height: auto;
+}
+
+.dm-banner__logo {
+	position: absolute;
+	left: 5.96%;
+	top: 7.88%;
+	width: 55%;
+}
+
+.dm-banner__logo img {
+	width: 100%;
+	height: auto;
+}
+
+.dm-banner__shine {
+	position: absolute;
+	left: 5.96%;
+	top: 7.88%;
+	width: 55%;
+	aspect-ratio: 286 / 99;
+	background-image: linear-gradient(
+		105deg,
+		rgba(255, 255, 255, 0) 38%,
+		rgba(255, 255, 255, 0.9) 50%,
+		rgba(255, 255, 255, 0) 62%
+	);
+	background-size: 250% 100%;
+	-webkit-mask-image: url("assets/banner/logo.png");
+	mask-image: url("assets/banner/logo.png");
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: 100% 100%;
+	mask-size: 100% 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.dm-banner__bee {
+	position: absolute;
+	left: 61.5%;
+	top: 2%;
+	width: 27%;
+	aspect-ratio: 146 / 122;
+	transform-origin: 50% 40%;
+	will-change: transform, opacity;
+}
+
+.dm-banner__bee img {
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 6px 6px rgba(36, 21, 7, 0.22));
+}
+
+.dm-banner.is-playing .dm-banner__plank {
+	animation: dm-plank-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.dm-banner.is-playing .dm-banner__shine {
+	animation: dm-shine 1.05s ease-in-out 1.15s both;
+}
+
+.dm-banner.is-playing .dm-banner__bee {
+	animation: dm-bee-in 1.2s cubic-bezier(0.22, 0.9, 0.32, 1) 1s both;
+}
+
+.dm-banner.is-playing .dm-banner__bee img {
+	animation: dm-bee-bob 3.6s ease-in-out 2.3s infinite;
+}
+
+@keyframes dm-plank-in {
+	0% {
+		opacity: 0;
+		transform: translateY(-135%) rotate(-3deg);
+	}
+
+	55% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0) rotate(0deg);
+	}
+}
+
+@keyframes dm-shine {
+	0% {
+		opacity: 0;
+		background-position: 165% 0;
+	}
+
+	12% {
+		opacity: 1;
+	}
+
+	76% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		background-position: -55% 0;
+	}
+}
+
+@keyframes dm-bee-in {
+	0% {
+		opacity: 0;
+		transform: translate(125%, -30%) rotate(9deg);
+	}
+
+	20% {
+		opacity: 1;
+	}
+
+	72% {
+		transform: translate(-4%, 2%) rotate(-3deg);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translate(0, 0) rotate(0deg);
+	}
+}
+
+@keyframes dm-bee-bob {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+
+	50% {
+		transform: translateY(-3.5%) rotate(-1.4deg);
+	}
+}
+
+/* ==========================================================================
+   4. Honey strip + main columns
+   ========================================================================== */
+.dm-substrip {
+	aspect-ratio: 990 / 36;
+	background: url("images/top5_submenu_bg.jpg") center / 100% 100% no-repeat;
+}
+
+.dm-main {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+}
+
+/* Left jar menu: 73 + 194 + 23 = 290 px */
+.dm-side {
+	display: flex;
+	flex: none;
+	align-items: flex-start;
+	width: 29.2929%;
+	max-width: 290px;
+	background: url("images/left_undermenu.gif") repeat-y;
+}
+
+.dm-side img {
+	display: block;
+	height: auto;
+}
+
+.dm-side-left {
+	width: 25.1724%;
+}
+
+.dm-side-mid {
+	width: 66.8966%;
+}
+
+.dm-side-mid img,
+.dm-side-link img {
+	width: 100%;
+}
+
+.dm-side-link {
+	display: block;
+	line-height: 0;
+}
+
+.dm-side-right {
+	width: 7.9310%;
+}
+
+/* Content: 664 px, then the 36 px right edge */
+.dm-content {
+	flex: none;
+	width: 67.0707%;
+	padding: 1px 2px 12px;
+	background: #fbe0bf;
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.dm-right {
+	flex: none;
+	width: 3.6364%;
+	background: url("images/right.gif") repeat-y;
+	background-size: 100% 1px;
+}
+
+/* ==========================================================================
+   5. Content
+   ========================================================================== */
+.dm-content p {
+	margin: 0 0 1em;
+}
+
+.dm-content h1,
+.dm-content h2,
+.dm-content h3,
+.dm-content h4,
+.dm-content h5,
+.dm-content h6 {
+	margin: 0.9em 0 0.45em;
+	color: #000;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	line-height: 1.25;
+}
+
+.dm-content h1 {
+	font-size: 16px;
+}
+
+.dm-content h2 {
+	font-size: 14px;
+}
+
+.dm-content h3 {
+	font-size: 12px;
+}
+
+.dm-content h4,
+.dm-content h5,
+.dm-content h6 {
+	font-size: 11px;
+}
+
+.dm-content ul,
+.dm-content ol {
+	margin: 0 0 1em 20px;
+	padding: 0;
+}
+
+.dm-content li {
+	margin: 0 0 0.3em;
+}
+
+.dm-content img {
+	max-width: 100%;
+	height: auto;
+	margin: 10px 10px 0 0;
+}
+
+.dm-content blockquote {
+	margin: 0 0 1em 18px;
+	padding: 0 0 0 10px;
+	border-left: 3px solid #d7a45e;
+	color: #5a4630;
+	font-style: italic;
+}
+
+.dm-content code,
+.dm-content pre {
+	font-family: "Courier New", Courier, monospace;
+	font-size: 11px;
+}
+
+.dm-content pre {
+	overflow: auto;
+	padding: 8px;
+	background: #fff8ea;
+	border: 1px solid #e0c9a4;
+}
+
+.dm-content table {
+	border-collapse: collapse;
+	margin: 0 0 1em;
+}
+
+.dm-content th,
+.dm-content td {
+	padding: 3px 6px;
+	border: 1px solid #b98c52;
+}
+
+.dm-content th {
+	background: #f3d9ae;
+}
+
+.dm-post-head {
+	margin: 0 0 4px;
+	font-size: 12px;
+}
+
+.dm-post-head strong {
+	font-size: 13px;
+}
+
+.dm-date {
+	margin-left: 8px;
+	color: #6d5a43;
+	font-size: 10px;
+}
+
+.dm-entry {
+	margin: 0 0 18px;
+}
+
+.dm-entry::after {
+	display: block;
+	clear: both;
+	content: "";
+}
+
+.dm-pagination {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 10px 0;
+	font-weight: bold;
+}
+
+.dm-pages {
+	margin-top: 8px;
+}
+
+/* WordPress alignments & captions */
+.alignleft {
+	float: left;
+	margin: 4px 12px 8px 0;
+}
+
+.alignright {
+	float: right;
+	margin: 4px 0 8px 12px;
+}
+
+.aligncenter {
+	display: block;
+	margin: 8px auto;
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: 1em;
+}
+
+.wp-caption-text {
+	padding-top: 3px;
+	color: #6d5a43;
+	font-size: 10px;
+	text-align: center;
+}
+
+.gallery {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.gallery-item {
+	margin: 0;
+}
+
+.wp-block-button__link {
+	display: inline-block;
+	padding: 6px 12px;
+	background: #d79532;
+	color: #000;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.wp-block-button__link:hover {
+	background: #b9741a;
+	color: #fff;
+	text-decoration: none;
+}
+
+/* Forms */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+	padding: 3px 5px;
+	background: #fff;
+	border: 1px solid #c9b18c;
+	color: #000;
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+}
+
+textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+input[type="submit"],
+button {
+	padding: 3px 8px;
+	background: #f3d9ae;
+	border: 1px solid #b98c52;
+	color: #000;
+	font: 11px Verdana, Arial, Helvetica, sans-serif;
+	cursor: pointer;
+}
+
+input[type="submit"]:hover,
+button:hover {
+	background: #e6c48f;
+}
+
+/* Comments */
+.dm-comments {
+	margin: 18px 0 0;
+}
+
+.dm-comments-title,
+#reply-title {
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.dm-comment-list,
+.dm-comment-list .children {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dm-comment-list .children {
+	margin-left: 22px;
+}
+
+.dm-comment-list .comment-body {
+	margin: 0 0 10px;
+	padding: 6px 8px;
+	background: #fff8ea;
+	border: 1px solid #e0c9a4;
+}
+
+.dm-comment-list .comment-meta {
+	margin: 0 0 4px;
+	font-size: 10px;
+}
+
+.dm-comment-list .avatar {
+	float: left;
+	margin: 0 8px 4px 0;
+}
+
+.comment-form p {
+	margin: 0 0 6px;
+}
+
+.comment-form label {
+	display: block;
+	margin-bottom: 2px;
+	font-weight: bold;
+}
+
+/* ==========================================================================
+   6. Footer
+   ========================================================================== */
+.dm-down1 img,
+.dm-down3 img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.dm-bottom {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 990 / 35;
+	background: url("images/down2_menu_bg.gif") center / 100% 100% no-repeat;
+	font-size: 11px;
+}
+
+.dm-bottom a {
+	margin: 0;
+	color: #333;
+	white-space: nowrap;
+}
+
+.dm-bottom img {
+	display: block;
+	width: clamp(18px, 4.25vw, 42px);
+	height: auto;
+	margin: 0 clamp(2px, 0.25vw, 3px);
+}
+
+.dm-copy {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 2px 40px;
+	color: #333;
+	font-size: 10px;
+	line-height: 16px;
+}
+
+.dm-copy a {
+	color: #333;
+	text-decoration: none;
+}
+
+.dm-copy a:hover {
+	color: #930000;
+	text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. Responsive
+   ========================================================================== */
+@media (max-width: 760px) {
+	.dm-head {
+		display: block;
+	}
+
+	.dm-head-banner {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.dm-head-tiles {
+		display: none;
+	}
+
+	.dm-mobile-head {
+		display: block;
+	}
+
+	.dm-mobile-flags {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		padding: 5px 0;
+		background: url("images/top5_submenu_bg.jpg") center / cover no-repeat;
+	}
+
+	.dm-mobile-flags img {
+		display: block;
+		width: auto;
+		height: 30px;
+	}
+
+	.dm-mobile-title {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 40px;
+		background: url("images/top4_content_bg.gif") center / 100% 100% no-repeat;
+		font-size: 18px;
+		font-weight: bold;
+		text-transform: uppercase;
+	}
+
+	.dm-main {
+		display: block;
+	}
+
+	.dm-side {
+		width: 290px;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+
+	.dm-content {
+		width: 100%;
+		padding: 6px 8px 14px;
+	}
+
+	.dm-right {
+		display: none;
+	}
+
+	.dm-bottom {
+		flex-wrap: wrap;
+		aspect-ratio: auto;
+		min-height: 35px;
+		padding: 5px 8px;
+	}
+
+	.dm-bottom img {
+		width: 24px;
+		margin: 0 5px;
+	}
+
+	.dm-copy {
+		flex-direction: column;
+		gap: 2px;
+		padding: 6px 12px;
+	}
+}
+
+/* ==========================================================================
+   8. Accessibility, admin bar & print
+   ========================================================================== */
+body.admin-bar {
+	padding-top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar {
+		padding-top: 46px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+
+	.dm-banner__shine {
+		display: none;
+	}
+}
+
+@media print {
+	body {
+		background: #fff;
+	}
+
+	.dm-head,
+	.dm-substrip,
+	.dm-side,
+	.dm-right,
+	.dm-footer,
+	.dm-comments {
+		display: none !important;
+	}
+
+	.dm-shell,
+	.dm-main,
+	.dm-content {
+		width: auto;
+		max-width: none;
+		background: #fff;
+	}
+}
