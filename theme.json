@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1200px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "honey", "name": "Honey", "color": "#e0952b" },
+				{ "slug": "honey-dark", "name": "Honey dark", "color": "#b9741a" },
+				{ "slug": "cream", "name": "Cream", "color": "#fffaf1" },
+				{ "slug": "sand", "name": "Sand", "color": "#f6ead6" },
+				{ "slug": "ink", "name": "Ink", "color": "#241507" },
+				{ "slug": "muted", "name": "Muted", "color": "#6f5b45" },
+				{ "slug": "white", "name": "White", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFamily": "\"Fraunces\", \"Iowan Old Style\", Georgia, serif",
+					"name": "Fraunces",
+					"slug": "fraunces"
+				},
+				{
+					"fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+					"name": "Inter",
+					"slug": "inter"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.875rem" },
+				{ "slug": "medium", "name": "Medium", "size": "1.0625rem" },
+				{ "slug": "large", "name": "Large", "size": "1.5rem" },
+				{ "slug": "x-large", "name": "Extra large", "size": "2.25rem" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--cream)",
+			"text": "var(--wp--preset--color--ink)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--inter)",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--fraunces)",
+					"lineHeight": "1.2"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--honey-dark)"
+				}
+			}
+		}
+	}
+}
